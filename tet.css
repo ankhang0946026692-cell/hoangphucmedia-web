@@ -1,0 +1,65 @@
+/* Hoàng Phúc Media — giao diện Tết Đinh Mùi 2027 cho website. Chỉ có tác dụng khi thẻ html có lớp "tet" (tet.js tự gắn theo ngày). */
+html.tet{--bg:#2a0407;--bg2:#3a070b;--card:#4d0d12;--ink:#fff4e0;--dim:#f0cfae;--line:#7a2a22;--c:#f6c24c;--on:#4a0709;color-scheme:dark}
+html.tet body:before{background:radial-gradient(1000px 640px at 80% -10%,#a3161c66,transparent 60%),radial-gradient(800px 560px at -10% 45%,#f6c24c1c,transparent 60%),radial-gradient(900px 640px at 110% 85%,#c2185b22,transparent 60%),var(--bg)}
+html.tet body:after{background-image:var(--tet-pattern);background-size:64px 64px;opacity:.07}
+html.tet header{background:#3a060be6;border-bottom:1px solid #f6c24c33;box-shadow:0 1px 0 #00000055}
+html.tet nav{color:#f3d2ac}
+html.tet h2{background:linear-gradient(180deg,#fff8e4 30%,#ffd27a);-webkit-background-clip:text;background-clip:text}
+html.tet .card,html.tet .box,html.tet details,html.tet .line{background:linear-gradient(160deg,#6a1218d9,#430a0ed9);border-color:#ffd27a26;box-shadow:inset 0 1px 0 #ffe3a51a,0 20px 40px #1a000466}
+html.tet .svc{background:linear-gradient(160deg,#6a1218d9,#430a0ed9);border-color:#ffd27a26}
+html.tet .b2{background:#ffffff10;border-color:#ffd27a44}
+html.tet form input,html.tet form select,html.tet form textarea{background:#2a0407;border-color:#ffd27a33}
+html.tet .facts div{background:#4a080dcc;border-color:#ffd27a40}
+/* đầu trang */
+html.tet .hero{background:linear-gradient(#3b0508 50%,#2a0407 85%)}
+html.tet .scene:after{background:linear-gradient(0deg,#2a0407,transparent 14%),linear-gradient(90deg,#2a0407de,#2a040760 34%,transparent 46%),linear-gradient(#3b0508,transparent 10%)}
+html.tet .hero p.big{color:#ffe6c8}
+html.tet .hero .brand{font-size:inherit;margin:4px 0 10px -.35em;white-space:normal}
+html.tet .hero .brand .hpm-brand{--hpm-size:clamp(40px,5vw,76px);align-items:flex-start}
+html.tet .hero .brand .hpm-brand .hpm-phu{padding-left:.12em}
+html.tet .logo .hpm-brand{--hpm-size:17px;align-items:flex-start}
+html.tet .logo .hpm-brand .hpm-phu{font-size:.6em;letter-spacing:.35em;padding-left:0;margin-top:2px}
+@media(max-width:760px){html.tet .scene:after{background:linear-gradient(#2a0407,transparent 26%,transparent 80%,#2a0407)}}
+/* các mục */
+html.tet section.light{--ink:#4a0b0d;--dim:#7a4a36;background:radial-gradient(700px 420px at 100% 0%,#ffd77a66,transparent 60%),radial-gradient(700px 420px at 0% 100%,#ff9db540,transparent 60%),linear-gradient(180deg,#fff8ec,#ffeed6)}
+html.tet section.light h2{background:linear-gradient(180deg,#8c0c14,#c4231f);-webkit-background-clip:text;background-clip:text}
+html.tet section.light .lab{color:#b8650c}html.tet section.light .lab:before{background:#b8650c}
+html.tet section.light .svc,html.tet section.light .box,html.tet section.light .proc div{background:#fffdf7;border-color:#f3d6ad;box-shadow:0 24px 60px #8c0c141a,0 2px 6px #8c0c1412}
+html.tet section.light .svc .si{background:linear-gradient(135deg,#d42a2a,#8c0c14);box-shadow:0 10px 24px #c4231f55}
+html.tet section.light .svc li:before{background:#c4231f}
+html.tet section.light .proc div:before{background:linear-gradient(180deg,#c4231f,#f6a04a);-webkit-background-clip:text;background-clip:text}
+html.tet section.light .b2{background:#fff;color:#4a0b0d;border-color:#f0c99a}html.tet section.light .b2:hover{border-color:#c4231f}
+html.tet section.light .ticks li:before{color:#c4231f}html.tet section.light .plist div{border-color:#f3d6ad}html.tet section.light .plist span{color:#b8650c}
+html.tet section.light .box h3{color:#4a0b0d}
+html.tet section.blue{background:radial-gradient(900px 500px at 15% 0%,#ff6a3d55,transparent 60%),radial-gradient(800px 500px at 90% 100%,#ffc24a33,transparent 60%),linear-gradient(160deg,#b3141c,#8c0c14 45%,#5e080d)}
+html.tet section.blue .card,html.tet section.blue details{background:linear-gradient(160deg,#ffffff1c,#ffffff08);border-color:#ffd27a40;box-shadow:0 20px 50px #3a000466,inset 0 1px 0 #ffe3a540}
+html.tet section.blue .card p,html.tet section.blue details p,html.tet section.blue .dim{color:#ffe1c6}
+html.tet section.photo{background:linear-gradient(180deg,#2a0407f0,#4a080dcc 30%,#4a080dd9 70%,#2a0407f5),url(media/hero-tet.jpg) center/cover no-repeat}
+html.tet section.photo.b2g{background:linear-gradient(90deg,#2a0407f2 0%,#4a080dd9 55%,#4a080d99),url(media/hero-tet.jpg) 70% center/cover no-repeat}
+html.tet .marq{background:linear-gradient(90deg,#8c0c14,#c4231f,#8c0c14);border-color:#f6c24c55}
+html.tet .marq i{background:#ffd772;box-shadow:0 0 10px #ffd772}
+html.tet footer{border-color:#f6c24c33}
+html.tet .dock{background:#3a060bf0;border-color:#f6c24c44}
+/* dải chúc Tết dưới thanh đầu */
+.tet-strip{position:relative;z-index:9;display:flex;align-items:center;justify-content:center;gap:12px 22px;flex-wrap:wrap;padding:9px 16px;text-align:center;
+ background:linear-gradient(90deg,#6e0a10,#b3141c 30%,#c4231f 50%,#b3141c 70%,#6e0a10);border-bottom:1px solid #f6c24c66;box-shadow:inset 0 -1px 0 #3a0407}
+.tet-strip .w{font:700 clamp(20px,2.2vw,26px)/1.2 "Charm",cursive;background:linear-gradient(180deg,#fffbe2,#ffd772 55%,#f1a92d);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 1px #3a0407)}
+.tet-strip .c{font-size:14px;color:#ffe6c4;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap;justify-content:center}
+.tet-strip .c b{display:inline-block;min-width:1.7em;padding:1px 6px;border-radius:7px;background:#3a0407aa;border:1px solid #f6c24c55;color:#ffd772;font-variant-numeric:tabular-nums}
+.tet-strip .c i{font-style:normal;opacity:.8;margin-right:4px}
+/* đèn lồng, cành hoa */
+.tet-art{position:absolute;pointer-events:none;z-index:1}
+.tet-art svg{display:block;width:100%;height:auto;overflow:visible}
+.tet-lan{top:-6px;width:clamp(34px,3.6vw,54px);transform-origin:50% 0;animation:tet-lac 4.6s ease-in-out infinite;filter:drop-shadow(0 0 18px #ff6a2a88)}
+.tet-lan.phu{width:clamp(26px,2.7vw,40px);animation-duration:5.4s}
+@keyframes tet-lac{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.tet-dao{top:0;right:0;width:clamp(200px,26vw,400px)}
+.tet-mai{top:0;left:0;width:clamp(160px,20vw,320px)}
+section .tet-mai{opacity:.92}
+.tet-fire-btn{gap:8px}
+/* hoa rơi, pháo hoa */
+#tetSky,#tetFire{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#tetSky{z-index:8}
+#tetFire{z-index:40;background:#1a000300;transition:background .5s}#tetFire.on{background:#1a000355}
+@media(max-width:760px){.tet-dao{width:44vw;opacity:.9}section .tet-mai,section:not(.hero) .tet-dao{display:none}.tet-lan.an{display:none}.tet-strip{padding:7px 10px}.tet-strip .c{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.tet-lan{animation:none}}

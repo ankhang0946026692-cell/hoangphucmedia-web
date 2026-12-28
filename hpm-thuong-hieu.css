@@ -1,0 +1,39 @@
+/* Hoàng Phúc Media — chữ thương hiệu vàng có đèn chiếu di chuyển (bản Tết 2027).
+   Dùng chung cho website và các app. Không cần mạng, không cần phông tải về.
+   Cách dùng:
+     <div class="hpm-brand"><span class="hpm-chu">HOÀNG PHÚC</span><span class="hpm-phu">MEDIA</span></div>
+   Cỡ chữ: đặt --hpm-size (mặc định 64px). Ví dụ style="--hpm-size:28px".
+   Biến thể: hpm-brand--ngang (MEDIA cùng dòng), hpm-brand--nho (thanh đầu app: chỉ ánh chạy, không cột đèn).
+   Nền nên tối (đỏ sơn mài hoặc xanh đêm). Người dùng bật "giảm chuyển động" thì đứng yên. */
+.hpm-brand{--hpm-size:64px;--hpm-chay:4.2s;--hpm-quet:7s;position:relative;display:inline-flex;flex-direction:column;align-items:center;isolation:isolate;padding:.5em .7em .35em;font:900 var(--hpm-size)/1 "Segoe UI","Be Vietnam Pro","Helvetica Neue",Arial,sans-serif;letter-spacing:.045em;text-transform:uppercase;white-space:nowrap;user-select:none}
+.hpm-brand .hpm-chu,.hpm-brand .hpm-phu{position:relative;z-index:2;display:block;color:#f6c552;
+  background:linear-gradient(104deg,rgba(255,255,255,0) 42%,rgba(255,253,240,.98) 50%,rgba(255,255,255,0) 58%) no-repeat,
+             linear-gradient(180deg,#fffbe2 0%,#ffe39a 24%,#f6c24c 46%,#c98316 62%,#a8640c 70%,#f3b93e 84%,#ffe7a6 100%);
+  background-size:260% 100%,100% 100%;background-position:180% 0,0 0;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 .03em 0 #6e3d05) drop-shadow(0 .05em .06em rgba(40,8,0,.55)) drop-shadow(0 0 .28em rgba(255,196,70,.55));
+  animation:hpm-chay var(--hpm-chay) cubic-bezier(.45,.05,.35,1) infinite,hpm-sang 2.8s ease-in-out infinite}
+/* chừa chỗ cho dấu tiếng Việt (nền chữ phải phủ tới dấu huyền, sắc, hỏi) */
+.hpm-brand .hpm-chu,.hpm-brand .hpm-phu{padding-top:.3em;margin-top:-.3em;padding-bottom:.08em;margin-bottom:-.08em}
+.hpm-brand .hpm-phu{margin-top:calc(.12em - .3em);font-size:.42em;letter-spacing:.62em;padding-left:.62em;animation-delay:.35s,0s}
+/* hai cột đèn sân khấu quét qua lại phía sau chữ */
+.hpm-brand::before,.hpm-brand::after{content:"";position:absolute;z-index:1;top:-1.6em;left:50%;width:2.4em;height:4.2em;margin-left:-1.2em;pointer-events:none;transform-origin:50% 0;
+  background:linear-gradient(180deg,rgba(255,244,200,.85) 0%,rgba(255,214,110,.32) 38%,rgba(255,200,80,0) 92%);
+  clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);mix-blend-mode:screen;opacity:.75;
+  animation:hpm-quet var(--hpm-quet) ease-in-out infinite}
+.hpm-brand::after{animation-delay:calc(var(--hpm-quet) / -2);animation-direction:reverse;opacity:.6}
+/* vệt sáng tròn trên chữ, chạy theo đèn */
+.hpm-brand .hpm-chu::after{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:2.6em;height:1.5em;margin:-.75em 0 0 -1.3em;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,236,170,.5),rgba(255,200,90,.16) 55%,rgba(255,200,90,0));mix-blend-mode:screen;
+  animation:hpm-vet var(--hpm-quet) ease-in-out infinite}
+@keyframes hpm-chay{0%{background-position:180% 0,0 0}60%,100%{background-position:-80% 0,0 0}}
+@keyframes hpm-sang{50%{filter:drop-shadow(0 .03em 0 #6e3d05) drop-shadow(0 .05em .06em rgba(40,8,0,.55)) drop-shadow(0 0 .45em rgba(255,214,110,.85))}}
+@keyframes hpm-quet{0%,100%{transform:rotate(-34deg)}50%{transform:rotate(34deg)}}
+@keyframes hpm-vet{0%,100%{transform:translateX(-2.4em)}50%{transform:translateX(2.4em)}}
+/* biến thể */
+.hpm-brand--ngang{flex-direction:row;align-items:baseline;gap:.32em}
+.hpm-brand--ngang .hpm-phu{margin:-.3em 0 -.08em;font-size:1em;letter-spacing:.045em;padding:0}
+.hpm-brand--nho{padding:0;filter:none}
+.hpm-brand--nho::before,.hpm-brand--nho::after,.hpm-brand--nho .hpm-chu::after{display:none}
+.hpm-brand--nho .hpm-chu,.hpm-brand--nho .hpm-phu{filter:drop-shadow(0 1px 0 #6e3d05) drop-shadow(0 0 6px rgba(255,196,70,.5));animation-name:hpm-chay}
+@media (prefers-reduced-motion:reduce){.hpm-brand *,.hpm-brand::before,.hpm-brand::after{animation:none!important}.hpm-brand .hpm-chu,.hpm-brand .hpm-phu{background-position:-80% 0,0 0}}
