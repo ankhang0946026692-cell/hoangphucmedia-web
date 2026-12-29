@@ -1,9 +1,9 @@
 /* Hoàng Phúc Media — giao diện Tết Đinh Mùi 2027 cho website.
-   Tự bật từ 1/1/2027 tới hết Rằm tháng Giêng (20/02/2027), sau đó trang tự về giao diện thường.
+   Bật từ 29/12/2026 tới hết Rằm tháng Giêng (20/02/2027), sau đó trang tự về giao diện thường.
    ?tet=1 xem trước, ?tet=0 tắt. Thẻ html data-tet="on" bật luôn (bản xem trước). Hình vẽ là SVG tự dựng, không tải gì thêm. */
 (function () {
   "use strict";
-  var FROM = new Date(2027, 0, 1), TO = new Date(2027, 1, 21), NY = new Date(2027, 0, 1), MUNG1 = new Date(2027, 1, 6);
+  var FROM = new Date(2026, 11, 29), TO = new Date(2027, 1, 21), NY = new Date(2027, 0, 1), MUNG1 = new Date(2027, 1, 6);
   var root = document.documentElement, q = new URLSearchParams(location.search).get("tet");
   var now = new Date();
   var on = q === "1" || root.dataset.tet === "on" || (q !== "0" && root.dataset.tet !== "off" && now >= FROM && now < TO);
