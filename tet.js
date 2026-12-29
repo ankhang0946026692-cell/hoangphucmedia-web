@@ -66,7 +66,7 @@
     // dải chúc Tết + đếm ngược
     var hd = document.querySelector("header"), st = document.createElement("div");
     st.className = "tet-strip"; st.setAttribute("role", "note");
-    st.innerHTML = '<span class="w"></span><span class="c"></span><a class="tb" href="thong-bao/nang-cap-tet-2027/">Thông báo nâng cấp phần mềm ›</a>';
+    st.innerHTML = '<span class="w"></span><span class="c"></span>';
     if (hd) hd.after(st);
     var shown = "", w = st.querySelector(".w"), c = st.querySelector(".c");
     var tick = function () {
