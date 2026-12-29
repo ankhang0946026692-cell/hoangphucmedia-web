@@ -16,24 +16,31 @@
 /* chừa chỗ cho dấu tiếng Việt (nền chữ phải phủ tới dấu huyền, sắc, hỏi) */
 .hpm-brand .hpm-chu,.hpm-brand .hpm-phu{padding-top:.3em;margin-top:-.3em;padding-bottom:.08em;margin-bottom:-.08em}
 .hpm-brand .hpm-phu{margin-top:calc(.12em - .3em);font-size:.42em;letter-spacing:.62em;padding-left:.62em;animation-delay:.35s,0s}
-/* hai cột đèn sân khấu quét qua lại phía sau chữ */
-.hpm-brand::before,.hpm-brand::after{content:"";position:absolute;z-index:1;top:-1.6em;left:50%;width:2.4em;height:4.2em;margin-left:-1.2em;pointer-events:none;transform-origin:50% 0;
-  background:linear-gradient(180deg,rgba(255,244,200,.85) 0%,rgba(255,214,110,.32) 38%,rgba(255,200,80,0) 92%);
-  clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);mix-blend-mode:screen;opacity:.75;
+/* hai đèn sân khấu: nguồn sáng tròn ở trên, luồng sáng hình nón mép tan mềm, nhạt dần xuống dưới, quét qua lại */
+.hpm-brand::before,.hpm-brand::after{content:"";position:absolute;z-index:1;top:-1.65em;left:50%;width:7em;height:5.05em;margin-left:-3.5em;pointer-events:none;transform-origin:50% .6em;
+  background:radial-gradient(circle at 50% .6em,rgba(255,252,236,.95) 0,rgba(255,240,190,.7) .07em,rgba(255,214,120,.2) .26em,rgba(255,214,120,0) .5em),
+             conic-gradient(at 50% .6em,rgba(255,226,150,0) 0deg 160deg,rgba(255,226,150,.16) 168deg,rgba(255,236,186,.42) 175deg,rgba(255,246,216,.56) 180deg,rgba(255,236,186,.42) 185deg,rgba(255,226,150,.16) 192deg,rgba(255,226,150,0) 200deg 360deg);
+  -webkit-mask-image:linear-gradient(#000 0,#000 30%,rgba(0,0,0,.6) 60%,rgba(0,0,0,0) 97%);mask-image:linear-gradient(#000 0,#000 30%,rgba(0,0,0,.6) 60%,rgba(0,0,0,0) 97%);
+  filter:blur(.05em);mix-blend-mode:screen;opacity:.85;
   animation:hpm-quet var(--hpm-quet) ease-in-out infinite}
-.hpm-brand::after{animation-delay:calc(var(--hpm-quet) / -2);animation-direction:reverse;opacity:.6}
-/* vệt sáng tròn trên chữ, chạy theo đèn */
-.hpm-brand .hpm-chu::after{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:2.6em;height:1.5em;margin:-.75em 0 0 -1.3em;border-radius:50%;
-  background:radial-gradient(closest-side,rgba(255,236,170,.5),rgba(255,200,90,.16) 55%,rgba(255,200,90,0));mix-blend-mode:screen;
+.hpm-brand::after{animation-delay:calc(var(--hpm-quet) / -2);opacity:.62}
+/* chỗ đèn rọi xuống chữ sáng lên theo nhịp quét */
+.hpm-brand .hpm-chu::after{content:"";position:absolute;z-index:-1;left:50%;top:52%;width:2.4em;height:1.3em;margin:-.65em 0 0 -1.2em;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,240,190,.55),rgba(255,208,110,.2) 55%,rgba(255,200,90,0));mix-blend-mode:screen;
   animation:hpm-vet var(--hpm-quet) ease-in-out infinite}
+.hpm-brand .hpm-phu::after{content:"";position:absolute;z-index:-1;left:50%;top:-1.3em;width:5.4em;height:3em;margin-left:-2.7em;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,236,180,.38),rgba(255,208,110,.12) 55%,rgba(255,200,90,0));mix-blend-mode:screen;
+  animation:hpm-vet2 var(--hpm-quet) ease-in-out infinite;animation-delay:calc(var(--hpm-quet) / -2)}
 @keyframes hpm-chay{0%{background-position:180% 0,0 0}60%,100%{background-position:-80% 0,0 0}}
 @keyframes hpm-sang{50%{filter:drop-shadow(0 .03em 0 #6e3d05) drop-shadow(0 .05em .06em rgba(40,8,0,.55)) drop-shadow(0 0 .45em rgba(255,214,110,.85))}}
-@keyframes hpm-quet{0%,100%{transform:rotate(-34deg)}50%{transform:rotate(34deg)}}
-@keyframes hpm-vet{0%,100%{transform:translateX(-2.4em)}50%{transform:translateX(2.4em)}}
+@keyframes hpm-quet{0%,100%{transform:rotate(-30deg)}50%{transform:rotate(30deg)}}
+@keyframes hpm-vet{0%,100%{transform:translateX(1.45em)}50%{transform:translateX(-1.45em)}}
+@keyframes hpm-vet2{0%,100%{transform:translateX(3.4em)}50%{transform:translateX(-3.4em)}}
 /* biến thể */
 .hpm-brand--ngang{flex-direction:row;align-items:baseline;gap:.32em}
+.hpm-brand--ngang .hpm-phu::after{display:none}
 .hpm-brand--ngang .hpm-phu{margin:-.3em 0 -.08em;font-size:1em;letter-spacing:.045em;padding:0}
 .hpm-brand--nho{padding:0;filter:none}
-.hpm-brand--nho::before,.hpm-brand--nho::after,.hpm-brand--nho .hpm-chu::after{display:none}
+.hpm-brand--nho::before,.hpm-brand--nho::after,.hpm-brand--nho .hpm-chu::after,.hpm-brand--nho .hpm-phu::after{display:none}
 .hpm-brand--nho .hpm-chu,.hpm-brand--nho .hpm-phu{filter:drop-shadow(0 1px 0 #6e3d05) drop-shadow(0 0 6px rgba(255,196,70,.5));animation-name:hpm-chay}
 @media (prefers-reduced-motion:reduce){.hpm-brand *,.hpm-brand::before,.hpm-brand::after{animation:none!important}.hpm-brand .hpm-chu,.hpm-brand .hpm-phu{background-position:-80% 0,0 0}}
