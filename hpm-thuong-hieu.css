@@ -4,7 +4,7 @@
      <div class="hpm-brand"><span class="hpm-chu">HOÀNG PHÚC</span><span class="hpm-phu">MEDIA</span></div>
    Cỡ chữ: đặt --hpm-size (mặc định 64px). Ví dụ style="--hpm-size:28px".
    Biến thể: hpm-brand--ngang (MEDIA cùng dòng), hpm-brand--nho (thanh đầu app: chỉ ánh chạy, không cột đèn).
-   Nền nên tối (đỏ sơn mài hoặc xanh đêm). Người dùng bật "giảm chuyển động" thì đứng yên. */
+   Nền nên tối (đỏ sơn mài hoặc xanh đêm). Máy bật "giảm chuyển động" thì đèn quét chậm hơn, không tắt. */
 .hpm-brand{--hpm-size:64px;--hpm-chay:4.2s;--hpm-quet:6s;position:relative;display:inline-flex;flex-direction:column;align-items:center;isolation:isolate;padding:.5em .7em .35em;font:900 var(--hpm-size)/1 "Segoe UI","Be Vietnam Pro","Helvetica Neue",Arial,sans-serif;letter-spacing:.045em;text-transform:uppercase;white-space:nowrap;user-select:none}
 .hpm-brand .hpm-chu,.hpm-brand .hpm-phu{position:relative;z-index:2;display:block;color:#f6c552;
   background:linear-gradient(104deg,rgba(255,255,255,0) 42%,rgba(255,253,240,.98) 50%,rgba(255,255,255,0) 58%) no-repeat,
@@ -43,4 +43,5 @@
 .hpm-brand--nho{padding:0;filter:none}
 .hpm-brand--nho::before,.hpm-brand--nho::after,.hpm-brand--nho .hpm-chu::after,.hpm-brand--nho .hpm-chu::before{display:none}
 .hpm-brand--nho .hpm-chu,.hpm-brand--nho .hpm-phu{filter:drop-shadow(0 1px 0 #6e3d05) drop-shadow(0 0 6px rgba(255,196,70,.5));animation-name:hpm-chay}
-@media (prefers-reduced-motion:reduce){.hpm-brand *,.hpm-brand::before,.hpm-brand::after{animation:none!important}.hpm-brand .hpm-chu,.hpm-brand .hpm-phu{background-position:-80% 0,0 0}}
+/* máy tắt hiệu ứng hoạt hình (Windows, điện thoại): đèn vẫn quét nhưng chậm và êm hơn, bỏ nhịp sáng nhấp nháy */
+@media (prefers-reduced-motion:reduce){.hpm-brand{--hpm-quet:11s;--hpm-chay:7s}.hpm-brand .hpm-chu,.hpm-brand .hpm-phu{animation-name:hpm-chay}}
