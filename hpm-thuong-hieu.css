@@ -5,7 +5,7 @@
    Cỡ chữ: đặt --hpm-size (mặc định 64px). Ví dụ style="--hpm-size:28px".
    Biến thể: hpm-brand--ngang (MEDIA cùng dòng), hpm-brand--nho (thanh đầu app: chỉ ánh chạy, không cột đèn).
    Nền nên tối (đỏ sơn mài hoặc xanh đêm). Người dùng bật "giảm chuyển động" thì đứng yên. */
-.hpm-brand{--hpm-size:64px;--hpm-chay:4.2s;--hpm-quet:7s;position:relative;display:inline-flex;flex-direction:column;align-items:center;isolation:isolate;padding:.5em .7em .35em;font:900 var(--hpm-size)/1 "Segoe UI","Be Vietnam Pro","Helvetica Neue",Arial,sans-serif;letter-spacing:.045em;text-transform:uppercase;white-space:nowrap;user-select:none}
+.hpm-brand{--hpm-size:64px;--hpm-chay:4.2s;--hpm-quet:6s;position:relative;display:inline-flex;flex-direction:column;align-items:center;isolation:isolate;padding:.5em .7em .35em;font:900 var(--hpm-size)/1 "Segoe UI","Be Vietnam Pro","Helvetica Neue",Arial,sans-serif;letter-spacing:.045em;text-transform:uppercase;white-space:nowrap;user-select:none}
 .hpm-brand .hpm-chu,.hpm-brand .hpm-phu{position:relative;z-index:2;display:block;color:#f6c552;
   background:linear-gradient(104deg,rgba(255,255,255,0) 42%,rgba(255,253,240,.98) 50%,rgba(255,255,255,0) 58%) no-repeat,
              linear-gradient(180deg,#fffbe2 0%,#ffe39a 24%,#f6c24c 46%,#c98316 62%,#a8640c 70%,#f3b93e 84%,#ffe7a6 100%);
@@ -16,32 +16,31 @@
 /* chừa chỗ cho dấu tiếng Việt (nền chữ phải phủ tới dấu huyền, sắc, hỏi) */
 .hpm-brand .hpm-chu,.hpm-brand .hpm-phu{padding-top:.3em;margin-top:-.3em;padding-bottom:.08em;margin-bottom:-.08em}
 .hpm-brand .hpm-phu{margin-top:calc(.12em - .3em);font-size:.42em;letter-spacing:.62em;padding-left:.62em;animation-delay:.35s,0s}
-/* hai đèn sân khấu: nguồn sáng tròn ở trên, luồng sáng hình nón mép tan mềm, nhạt dần xuống dưới, quét qua lại */
-.hpm-brand::before,.hpm-brand::after{content:"";position:absolute;z-index:1;top:-1.65em;left:50%;width:7em;height:5.05em;margin-left:-3.5em;pointer-events:none;transform-origin:50% .6em;
+/* hai đèn sân khấu đặt hai bên phía trên chữ: mỗi đèn một bóng sáng tròn và một luồng hình nón,
+   sáng nhất ở trục giữa, mờ dần ra mép và nhạt dần xuống dưới; hai luồng quét ngược chiều, cắt nhau ngang tên */
+.hpm-brand::before,.hpm-brand::after{content:"";position:absolute;z-index:1;top:-1.5em;left:16%;width:7em;height:5.2em;margin-left:-3.5em;pointer-events:none;transform-origin:50% .6em;
   background:radial-gradient(circle at 50% .6em,rgba(255,252,236,.95) 0,rgba(255,240,190,.7) .07em,rgba(255,214,120,.2) .26em,rgba(255,214,120,0) .5em),
-             conic-gradient(at 50% .6em,rgba(255,226,150,0) 0deg 164deg,rgba(255,230,160,.12) 169deg,rgba(255,240,196,.34) 174deg,rgba(255,250,228,.6) 180deg,rgba(255,240,196,.34) 186deg,rgba(255,230,160,.12) 191deg,rgba(255,226,150,0) 196deg 360deg);
+             conic-gradient(at 50% .6em,rgba(255,226,150,0) 0deg 164deg,rgba(255,230,160,.12) 169deg,rgba(255,240,196,.34) 174deg,rgba(255,250,228,.58) 180deg,rgba(255,240,196,.34) 186deg,rgba(255,230,160,.12) 191deg,rgba(255,226,150,0) 196deg 360deg),
+             conic-gradient(at 50% .6em,rgba(255,220,140,0) 0deg 154deg,rgba(255,224,150,.05) 163deg,rgba(255,232,170,.12) 172deg,rgba(255,238,190,.16) 180deg,rgba(255,232,170,.12) 188deg,rgba(255,224,150,.05) 197deg,rgba(255,220,140,0) 206deg 360deg);
   -webkit-mask-image:linear-gradient(#000 0,#000 30%,rgba(0,0,0,.6) 60%,rgba(0,0,0,0) 97%);mask-image:linear-gradient(#000 0,#000 30%,rgba(0,0,0,.6) 60%,rgba(0,0,0,0) 97%);
-  filter:blur(.05em);mix-blend-mode:screen;opacity:.85;
-  animation:hpm-quet var(--hpm-quet) ease-in-out infinite}
-/* quầng sáng rộng bao quanh trục đèn, đi cùng luồng chính */
-.hpm-brand::after{opacity:.55;filter:blur(.12em);background:conic-gradient(at 50% .6em,rgba(255,220,140,0) 0deg 154deg,rgba(255,224,150,.08) 163deg,rgba(255,232,170,.2) 172deg,rgba(255,238,190,.26) 180deg,rgba(255,232,170,.2) 188deg,rgba(255,224,150,.08) 197deg,rgba(255,220,140,0) 206deg 360deg)}
-/* chỗ đèn rọi xuống chữ sáng lên theo nhịp quét */
-.hpm-brand .hpm-chu::after{content:"";position:absolute;z-index:-1;left:50%;top:52%;width:2.4em;height:1.3em;margin:-.65em 0 0 -1.2em;border-radius:50%;
-  background:radial-gradient(closest-side,rgba(255,240,190,.55),rgba(255,208,110,.2) 55%,rgba(255,200,90,0));mix-blend-mode:screen;
-  animation:hpm-vet var(--hpm-quet) ease-in-out infinite}
-.hpm-brand .hpm-phu::after{content:"";position:absolute;z-index:-1;left:50%;top:-1.3em;width:5.4em;height:3em;margin-left:-2.7em;border-radius:50%;
-  background:radial-gradient(closest-side,rgba(255,236,180,.38),rgba(255,208,110,.12) 55%,rgba(255,200,90,0));mix-blend-mode:screen;
-  animation:hpm-vet2 var(--hpm-quet) ease-in-out infinite}
+  filter:blur(.05em);mix-blend-mode:screen;opacity:.9;
+  animation:hpm-quet-trai var(--hpm-quet) ease-in-out infinite}
+.hpm-brand::after{left:84%;animation-name:hpm-quet-phai}
+/* chỗ hai đèn rọi xuống chữ sáng lên, chạy theo từng luồng */
+.hpm-brand .hpm-chu::after,.hpm-brand .hpm-chu::before{content:"";position:absolute;z-index:-1;left:50%;top:52%;width:2.3em;height:1.25em;margin:-.62em 0 0 -1.15em;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,240,190,.5),rgba(255,208,110,.18) 55%,rgba(255,200,90,0));mix-blend-mode:screen;
+  animation:hpm-vet-trai var(--hpm-quet) ease-in-out infinite}
+.hpm-brand .hpm-chu::before{animation-name:hpm-vet-phai}
+@keyframes hpm-quet-trai{0%,100%{transform:rotate(-56deg)}50%{transform:rotate(4deg)}}
+@keyframes hpm-quet-phai{0%,100%{transform:rotate(56deg)}50%{transform:rotate(-4deg)}}
+@keyframes hpm-vet-trai{0%,100%{transform:translateX(-.2em)}50%{transform:translateX(-3.3em)}}
+@keyframes hpm-vet-phai{0%,100%{transform:translateX(.2em)}50%{transform:translateX(3.3em)}}
 @keyframes hpm-chay{0%{background-position:180% 0,0 0}60%,100%{background-position:-80% 0,0 0}}
 @keyframes hpm-sang{50%{filter:drop-shadow(0 .03em 0 #6e3d05) drop-shadow(0 .05em .06em rgba(40,8,0,.55)) drop-shadow(0 0 .45em rgba(255,214,110,.85))}}
-@keyframes hpm-quet{0%,100%{transform:rotate(-30deg)}50%{transform:rotate(30deg)}}
-@keyframes hpm-vet{0%,100%{transform:translateX(1.45em)}50%{transform:translateX(-1.45em)}}
-@keyframes hpm-vet2{0%,100%{transform:translateX(3.4em)}50%{transform:translateX(-3.4em)}}
 /* biến thể */
 .hpm-brand--ngang{flex-direction:row;align-items:baseline;gap:.32em}
-.hpm-brand--ngang .hpm-phu::after{display:none}
 .hpm-brand--ngang .hpm-phu{margin:-.3em 0 -.08em;font-size:1em;letter-spacing:.045em;padding:0}
 .hpm-brand--nho{padding:0;filter:none}
-.hpm-brand--nho::before,.hpm-brand--nho::after,.hpm-brand--nho .hpm-chu::after,.hpm-brand--nho .hpm-phu::after{display:none}
+.hpm-brand--nho::before,.hpm-brand--nho::after,.hpm-brand--nho .hpm-chu::after,.hpm-brand--nho .hpm-chu::before{display:none}
 .hpm-brand--nho .hpm-chu,.hpm-brand--nho .hpm-phu{filter:drop-shadow(0 1px 0 #6e3d05) drop-shadow(0 0 6px rgba(255,196,70,.5));animation-name:hpm-chay}
 @media (prefers-reduced-motion:reduce){.hpm-brand *,.hpm-brand::before,.hpm-brand::after{animation:none!important}.hpm-brand .hpm-chu,.hpm-brand .hpm-phu{background-position:-80% 0,0 0}}

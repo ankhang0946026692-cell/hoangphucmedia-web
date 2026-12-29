@@ -79,7 +79,7 @@
     var hero = document.querySelector(".hero");
     if (hero) {
       hero.appendChild(art("tet-dao", svg("0 0 400 236", branch(27, [[412, 20, 2.95, 225, 9], [410, 104, 2.7, 130, 6]], "sDao", "#e23c70"), "xMaxYMin meet")));
-      [["48%", "0s", "", ""], ["56%", "-1.7s", " phu an", ""], ["64%", "-3s", "", ""], ["40%", "-.8s", " phu an", ""]].forEach(function (l) { hero.appendChild(art("tet-lan" + l[2], svg("0 0 54 122", LANTERN), "left:" + l[0] + ";animation-delay:" + l[1])); });
+      [["56%", "0s", "", ""], ["63%", "-1.7s", " phu", ""], ["70%", "-3s", "", ""], ["77%", "-.8s", " phu", ""]].forEach(function (l) { hero.appendChild(art("tet-lan" + l[2], svg("0 0 54 122", LANTERN), "left:" + l[0] + ";animation-delay:" + l[1])); });
       var acts = hero.querySelector(".acts");
       if (acts) { var fb = document.createElement("button"); fb.type = "button"; fb.className = "b2 tet-fire-btn"; fb.textContent = "Bắn pháo hoa mừng năm mới"; fb.addEventListener("click", function () { fireworks(6, true); }); acts.appendChild(fb); }
     }
