@@ -63,3 +63,4 @@ section .tet-mai{opacity:.92}
 #tetFire{z-index:40;background:#1a000300;transition:background .5s}#tetFire.on{background:#1a000355}
 @media(max-width:760px){.tet-dao{width:44vw;opacity:.9}section .tet-mai,section:not(.hero) .tet-dao{display:none}.tet-lan.an{display:none}.tet-strip{padding:7px 10px}.tet-strip .c{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.tet-lan{animation:none}}
+.tet-strip .tb{font-size:13.5px;font-weight:700;color:#ffd772;border:1px solid #f6c24c66;border-radius:99px;padding:3px 12px;background:#3a040799}.tet-strip .tb:hover{background:#f6c24c;color:#4a0709}
